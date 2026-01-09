@@ -1,0 +1,4 @@
+# instant-id 是必须的, 可以用 uuidgen 生成一个, 可以用别的
+instance-id: 1a1eecc4-1982-4d9c-ae0b-21dadc8c1a09
+# 主机名,按需要修改
+local-hostname: ubuntu

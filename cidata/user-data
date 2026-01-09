@@ -1,0 +1,23 @@
+#cloud-config
+
+# 1. 允许 root 账户通过 SSH 登录
+# 默认的云镜像通常会禁止 root 登录 (disable_root: 1 或 true)
+# 我们需要明确地将其设置为 false (允许)
+disable_root: 0
+
+
+# 允许 SSH 密码登录 (默认通常只允许 Key)
+ssh_pwauth: True
+
+#cloud-config
+users:
+  - name: root
+    lock_passwd: false
+    ## 密码使用 命令  openssl passwd -6
+    passwd: $6$Se4aSSbSdvxQSGlh$X3fBwNF9x4m............lBNKrBlpxT1   # 这里放置加密后的密码（SHA-512）
+    ssh-authorized-keys:
+      - ssh-rsa AAAAB3NzaC........
+
+
+# 设置时区
+timezone: Asia/Shanghai
